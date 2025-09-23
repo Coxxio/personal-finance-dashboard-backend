@@ -15,7 +15,13 @@ class TestSetup(APITestCase):
             "password": "12345678Pass--",
             "fullName": "Antonio Cortez",
         }
+        self.data_user_update = {
+            "email": "user2@email.com",
+            "password": "12345678Pass--",
+            "fullName": "Antonio updated Cortez",
+        }
         self.user_user = self.save_users(self.data_user)
+        self.user_user_update = self.save_users(self.data_user_update)
 
         url = reverse(self.login_url)
         response = self.client.post(

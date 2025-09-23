@@ -29,7 +29,7 @@ class UsersAPITestCase(TestSetup):
 
     def data_repeat_email_JSON(self):
         return {
-            "email": "user1@email.com",
+            "email": "user2@email.com",
             "password": "25414411Aa--",
             "fullName": "Antonio Cortez",
         }
@@ -94,7 +94,6 @@ class UsersAPITestCase(TestSetup):
             self.data_success_update_JSON(),
             format="json"
         )
-        print(response.data)
         # Tests
         self.assertEqual(
             response.status_code,
@@ -110,48 +109,17 @@ class UsersAPITestCase(TestSetup):
             'Antonio updated Cortez'
         )
 
-    # def test_07_update_repeat_email_user(self):
-    #     url = reverse(self.url_user_list)
-    #     response = self.client.patch(
-    #         url,
-    #         self.data_repeat_email_JSON(),
-    #         format="json"
-    #     )
+    def test_04_update_repeat_email_user(self):
+        url = reverse(self.url_user_list)
+        response = self.client.patch(
+            url,
+            self.data_repeat_email_JSON(),
+            format="json"
+        )
 
-    #     # Tests
-    #     self.assertEqual(
-    #         response.status_code,
-    #         status.HTTP_409_CONFLICT,
-    #         "El status code no coincide"
-    #     )
-    #     self.assertEqual(
-    #         response.data['msg'],
-    #         'this email is already registered with another user'
-    #     )
-
-    # def test_08_update_password(self):
-    #     url = reverse(self.url_update_pass)
-    #     response = self.client.patch(
-    #         url,
-    #         self.data_password(),
-    #         format="json"
-    #     )
-
-    #     # Tests
-    #     self.assertEqual(
-    #         response.status_code,
-    #         status.HTTP_202_ACCEPTED,
-    #         "El status code no coincide"
-    #     )
-    #     self.assertEqual(
-    #         response.data['msg'],
-    #         'Password updated'
-    #     )
-
-    # def test_09_delete_user(self):
-    #     url = reverse(self.url_retrieve_destroy, kwargs={
-    #                   'pk': self.user_client['_id']})
-    #     response = self.client.delete(url)
-
-    #     # Tests
-    #     self.assertEqual(response.status_code, status.HTTP_202_ACCEPTED)
+        # Tests
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+            "El status code no coincide"
+        )
